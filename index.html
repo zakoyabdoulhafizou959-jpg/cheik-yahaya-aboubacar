@@ -24,14 +24,15 @@
             sans: ['Inter', 'sans-serif'],
           },
           colors: {
-            obsidian: '#0A0B0D',
-            charcoal: '#15171C',
+            obsidian: '#0a0a0a',
+            charcoal: '#171717',
+            graphite: '#262626',
             goldAccent: '#D4AF37',
             goldLight: '#F3E5AB',
           },
           boxShadow: {
-            'gold-glow': '0 10px 30px -5px rgba(212, 175, 55, 0.35), 0 4px 12px -2px rgba(0, 0, 0, 0.7)',
-            'poster-frame': '0 25px 60px -15px rgba(0, 0, 0, 0.9)',
+            'gold-glow': '0 10px 30px -5px rgba(212, 175, 55, 0.35), 0 4px 12px -2px rgba(0, 0, 0, 0.8)',
+            'poster-frame': '0 25px 60px -15px rgba(0, 0, 0, 0.95)',
           }
         }
       }
@@ -40,11 +41,11 @@
 </head>
 <body class="bg-obsidian text-white font-sans antialiased min-h-screen flex items-center justify-center overflow-x-hidden selection:bg-goldAccent selection:text-obsidian">
 
-  <!-- Conteneur global : fond sombre profond sur ordinateur, plein écran sur mobile -->
-  <main class="relative w-full min-h-screen flex items-center justify-center bg-gradient-to-b from-obsidian via-charcoal to-obsidian sm:p-4 md:p-6">
+  <!-- Conteneur global : fond noir profond (#0a0a0a) sur ordinateur, plein écran sur mobile -->
+  <main class="relative w-full min-h-screen flex items-center justify-center bg-obsidian sm:p-4 md:p-6">
 
     <!-- Cadre de l'affiche (plein écran sur mobile, format portrait centré élégant sur ordinateur) -->
-    <div id="poster-container" class="relative w-full min-h-screen sm:min-h-0 sm:h-[90vh] sm:max-h-[860px] sm:max-w-[460px] sm:rounded-3xl overflow-hidden shadow-poster-frame bg-gradient-to-b from-neutral-900 via-zinc-900 to-black sm:border sm:border-white/10 flex flex-col justify-end">
+    <div id="poster-container" class="relative w-full min-h-screen sm:min-h-0 sm:h-[90vh] sm:max-h-[860px] sm:max-w-[460px] sm:rounded-3xl overflow-hidden shadow-poster-frame bg-gradient-to-b from-graphite via-charcoal to-obsidian sm:border sm:border-white/10 flex flex-col justify-end">
 
       <!-- Image d'arrière-plan officielle (lien GitHub raw) -->
       <img
@@ -55,25 +56,26 @@
         onerror="handleImageFallback(this)"
       />
 
-      <!-- Fallback visuel sobre si l'image ne charge pas -->
-      <div id="fallback-banner" class="hidden absolute inset-0 flex-col items-center justify-center px-6 text-center bg-gradient-to-b from-zinc-900 via-neutral-950 to-black">
+      <!-- Fallback visuel sobre gris foncé/noir si l'image ne charge pas -->
+      <div id="fallback-banner" class="hidden absolute inset-0 flex-col items-center justify-center px-6 text-center bg-gradient-to-b from-graphite via-charcoal to-obsidian">
         <div class="w-16 h-16 mb-5 rounded-2xl bg-white/5 border border-goldAccent/30 flex items-center justify-center">
           <svg class="w-8 h-8 text-goldAccent" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
           </svg>
         </div>
         <h1 class="text-2xl font-bold tracking-tight text-white">Cheikh Yahaya Aboubacar</h1>
-        <p class="mt-2 text-sm text-zinc-400">Application officielle Android</p>
+        <p class="mt-2 text-sm text-neutral-400">Application officielle Android</p>
       </div>
 
-      <!-- Léger dégradé en bas uniquement pour assurer une lisibilité parfaite du bouton sans masquer l'affiche -->
-      <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/90 via-black/45 to-transparent pointer-events-none"></div>
+      <!-- Dégradé sombre discret en bas pour faire ressortir l'action sans masquer le haut de l'affiche -->
+      <div class="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-obsidian/95 via-obsidian/65 to-transparent pointer-events-none"></div>
 
-      <!-- Zone d'action unique en bas de l'écran -->
-      <div class="relative z-10 w-full px-6 pb-8 sm:pb-7 pt-4 flex flex-col items-center">
+      <!-- Zone d'action principale en bas de l'écran -->
+      <div class="relative z-10 w-full px-6 pb-7 sm:pb-6 pt-4 flex flex-col items-center">
         <a
           id="download-btn"
-          href="https://github.com/zakoyabdoulhafizou959-jpg/cheik-yahaya-aboubacar/releases/latest"
+          href="https://github.com/zakoyabdoulhafizou959-jpg/cheik-yahaya-aboubacar/releases/download/v1.0.0/app-release.1.apk"
+          download="Cheikh-Yahaya-Aboubacar-v1.0.0.apk"
           role="button"
           aria-label="Télécharger l'application Android"
           class="group w-full max-w-xs sm:max-w-[340px] flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-gradient-to-r from-amber-500 via-goldAccent to-yellow-500 hover:from-amber-400 hover:via-yellow-400 hover:to-amber-300 active:scale-[0.98] text-obsidian font-bold text-base sm:text-[17px] tracking-tight shadow-gold-glow transition-all duration-200 border border-yellow-200/50 cursor-pointer"
@@ -86,64 +88,139 @@
           </span>
           <span>Télécharger l'application</span>
         </a>
+
+        <!-- Informations techniques discrètes & bouton d'aide -->
+        <div class="mt-3 flex flex-col items-center gap-1.5 text-center">
+          <p class="text-[11px] sm:text-xs font-medium text-neutral-300/90 tracking-wide">
+            Version 1.0.0 &bull; Android APK &bull; Installation directe
+          </p>
+          <button
+            type="button"
+            onclick="openInstallModal()"
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium text-goldLight/90 hover:text-white bg-charcoal/80 hover:bg-graphite border border-white/10 transition-colors cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5 text-goldAccent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Comment installer ?</span>
+          </button>
+        </div>
       </div>
 
     </div>
   </main>
 
-  <!-- Notification Toast discrète (en haut ou bas selon l'écran) -->
+  <!-- Modale optionnelle d'instructions d'installation Android -->
   <div
-    id="toast-notification"
-    role="status"
-    aria-live="polite"
-    class="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-sm pointer-events-none opacity-0 -translate-y-3 transition-all duration-300"
+    id="install-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-opacity"
+    onclick="handleModalBackdropClick(event)"
   >
-    <div class="pointer-events-auto flex items-start gap-3 p-4 rounded-2xl bg-charcoal/95 backdrop-blur-md border border-goldAccent/35 shadow-2xl text-white">
-      <div class="mt-0.5 flex-shrink-0 w-7 h-7 rounded-xl bg-goldAccent/15 border border-goldAccent/30 flex items-center justify-center text-goldAccent">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-        </svg>
+    <div class="w-full max-w-sm rounded-3xl bg-charcoal border border-graphite p-6 shadow-2xl text-white">
+      <div class="flex items-center justify-between gap-3 pb-3 border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-goldAccent/15 border border-goldAccent/30 flex items-center justify-center text-goldAccent">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+          </span>
+          <h2 id="modal-title" class="text-base font-bold text-white">Comment installer l'APK ?</h2>
+        </div>
+        <button
+          type="button"
+          onclick="closeInstallModal()"
+          aria-label="Fermer"
+          class="p-1.5 rounded-xl text-neutral-400 hover:text-white hover:bg-graphite transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
       </div>
-      <div class="flex-1 text-xs sm:text-sm leading-relaxed">
-        <p id="toast-title" class="font-semibold text-white">Téléchargement prêt</p>
-        <p id="toast-message" class="mt-0.5 text-zinc-300">
-          Si Android le demande, autorisez l'installation depuis votre navigateur.
-        </p>
-      </div>
+
+      <ol class="mt-4 space-y-3.5 text-xs sm:text-sm text-neutral-300 leading-relaxed">
+        <li class="flex items-start gap-3">
+          <span class="flex-shrink-0 w-6 h-6 rounded-full bg-graphite border border-goldAccent/40 text-goldAccent font-bold text-xs flex items-center justify-center">1</span>
+          <span>Appuyez sur <strong class="text-white">« Télécharger l'application »</strong> pour enregistrer le fichier <code class="text-goldLight">app-release.1.apk</code>.</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="flex-shrink-0 w-6 h-6 rounded-full bg-graphite border border-goldAccent/40 text-goldAccent font-bold text-xs flex items-center justify-center">2</span>
+          <span>Ouvrez le fichier téléchargé depuis la barre de notifications ou le dossier <strong class="text-white">Téléchargements</strong>.</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="flex-shrink-0 w-6 h-6 rounded-full bg-graphite border border-goldAccent/40 text-goldAccent font-bold text-xs flex items-center justify-center">3</span>
+          <span>Si Android affiche un avertissement de sécurité, touchez <strong class="text-white">Paramètres</strong> et activez <strong class="text-white">Autoriser depuis cette source</strong>, puis validez <strong class="text-white">Installer</strong>.</span>
+        </li>
+      </ol>
+
       <button
         type="button"
-        onclick="hideToast()"
-        aria-label="Fermer la notification"
-        class="text-zinc-400 hover:text-white p-1 rounded-lg transition-colors"
+        onclick="closeInstallModal()"
+        class="mt-6 w-full py-3 rounded-2xl bg-graphite hover:bg-neutral-700 text-white font-semibold text-sm border border-white/10 transition-colors cursor-pointer"
       >
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
+        J'ai compris
       </button>
     </div>
   </div>
 
+  <!-- Notification Toast discrète -->
   <!-- Logique JavaScript -->
   <script>
     /**
      * =========================================================================
-     * CONFIGURATION DU LIEN DE TÉLÉCHARGEMENT APK
-     * Remplacez l'URL ci-dessous par le lien direct vers votre fichier .apk
-     * Exemple : "https://github.com/zakoyabdoulhafizou959-jpg/cheik-yahaya-aboubacar/releases/download/v1.0.0/app-release.apk"
+     * URL DIRECTE DU FICHIER APK (GitHub Releases v1.0.0)
      * =========================================================================
      */
-    const APK_DOWNLOAD_URL = "https://github.com/zakoyabdoulhafizou959-jpg/cheik-yahaya-aboubacar/releases/latest";
+    const APK_DOWNLOAD_URL = "https://github.com/zakoyabdoulhafizou959-jpg/cheik-yahaya-aboubacar/releases/download/v1.0.0/app-release.1.apk";
 
     const downloadBtn = document.getElementById("download-btn");
     const toastEl = document.getElementById("toast-notification");
     const toastTitle = document.getElementById("toast-title");
     const toastMessage = document.getElementById("toast-message");
+    const installModal = document.getElementById("install-modal");
     let toastTimeout = null;
 
-    // Applique l'URL configurée au bouton
+    // Applique l'URL directe au bouton
     if (downloadBtn && APK_DOWNLOAD_URL) {
       downloadBtn.setAttribute("href", APK_DOWNLOAD_URL);
     }
+
+    /**
+     * Ouvre la modale d'aide à l'installation Android
+     */
+    function openInstallModal() {
+      if (!installModal) return;
+      installModal.classList.remove("hidden");
+      installModal.classList.add("flex");
+    }
+
+    /**
+     * Ferme la modale d'aide à l'installation
+     */
+    function closeInstallModal() {
+      if (!installModal) return;
+      installModal.classList.add("hidden");
+      installModal.classList.remove("flex");
+    }
+
+    /**
+     * Ferme la modale si l'utilisateur clique en dehors de la carte
+     */
+    function handleModalBackdropClick(event) {
+      if (event.target === installModal) {
+        closeInstallModal();
+      }
+    }
+
+    // Fermeture via la touche Échap
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        closeInstallModal();
+      }
+    });
 
     /**
      * Gère le repli visuel si l'image GitHub ne parvient pas à charger
@@ -158,29 +235,6 @@
         }
       } catch (err) {
         console.error("Erreur lors de l'affichage du fallback image :", err);
-      }
-    }
-
-    /**
-     * Affiche une notification toast discrète
-     */
-    function showToast(title, message) {
-      try {
-        toastTitle.textContent = title;
-        toastMessage.textContent = message;
-
-        toastEl.classList.remove("opacity-0", "-translate-y-3");
-        toastEl.classList.add("opacity-100", "translate-y-0");
-
-        if (toastTimeout) {
-          clearTimeout(toastTimeout);
-        }
-
-        toastTimeout = setTimeout(() => {
-          hideToast();
-        }, 6000);
-      } catch (err) {
-        console.error("Erreur d'affichage de la notification :", err);
       }
     }
 
