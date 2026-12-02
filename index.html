@@ -1,1 +1,229 @@
-hhhh
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cheikh Yahaya Aboubacar — Télécharger l'application</title>
+  <meta name="description" content="Téléchargez l'application officielle de Cheikh Yahaya Aboubacar pour Android." />
+
+  <!-- Police Google Fonts : Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuration Tailwind -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0A0B0D',
+            charcoal: '#15171C',
+            goldAccent: '#D4AF37',
+            goldLight: '#F3E5AB',
+          },
+          boxShadow: {
+            'gold-glow': '0 10px 30px -5px rgba(212, 175, 55, 0.35), 0 4px 12px -2px rgba(0, 0, 0, 0.7)',
+            'poster-frame': '0 25px 60px -15px rgba(0, 0, 0, 0.9)',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-obsidian text-white font-sans antialiased min-h-screen flex items-center justify-center overflow-x-hidden selection:bg-goldAccent selection:text-obsidian">
+
+  <!-- Conteneur global : fond sombre profond sur ordinateur, plein écran sur mobile -->
+  <main class="relative w-full min-h-screen flex items-center justify-center bg-gradient-to-b from-obsidian via-charcoal to-obsidian sm:p-4 md:p-6">
+
+    <!-- Cadre de l'affiche (plein écran sur mobile, format portrait centré élégant sur ordinateur) -->
+    <div id="poster-container" class="relative w-full min-h-screen sm:min-h-0 sm:h-[90vh] sm:max-h-[860px] sm:max-w-[460px] sm:rounded-3xl overflow-hidden shadow-poster-frame bg-gradient-to-b from-neutral-900 via-zinc-900 to-black sm:border sm:border-white/10 flex flex-col justify-end">
+
+      <!-- Image d'arrière-plan officielle (lien GitHub raw) -->
+      <img
+        id="bg-poster"
+        src="https://raw.githubusercontent.com/zakoyabdoulhafizou959-jpg/cheik-yahaya-aboubacar/main/Gemini_Generated_Image_dakbwxdakbwxdakb.jpeg"
+        alt="Affiche officielle de l'application Cheikh Yahaya Aboubacar"
+        class="absolute inset-0 w-full h-full object-cover object-center select-none pointer-events-none transition-opacity duration-700"
+        onerror="handleImageFallback(this)"
+      />
+
+      <!-- Fallback visuel sobre si l'image ne charge pas -->
+      <div id="fallback-banner" class="hidden absolute inset-0 flex-col items-center justify-center px-6 text-center bg-gradient-to-b from-zinc-900 via-neutral-950 to-black">
+        <div class="w-16 h-16 mb-5 rounded-2xl bg-white/5 border border-goldAccent/30 flex items-center justify-center">
+          <svg class="w-8 h-8 text-goldAccent" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+          </svg>
+        </div>
+        <h1 class="text-2xl font-bold tracking-tight text-white">Cheikh Yahaya Aboubacar</h1>
+        <p class="mt-2 text-sm text-zinc-400">Application officielle Android</p>
+      </div>
+
+      <!-- Léger dégradé en bas uniquement pour assurer une lisibilité parfaite du bouton sans masquer l'affiche -->
+      <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/90 via-black/45 to-transparent pointer-events-none"></div>
+
+      <!-- Zone d'action unique en bas de l'écran -->
+      <div class="relative z-10 w-full px-6 pb-8 sm:pb-7 pt-4 flex flex-col items-center">
+        <a
+          id="download-btn"
+          href="https://github.com/zakoyabdoulhafizou959-jpg/cheik-yahaya-aboubacar/releases/latest"
+          role="button"
+          aria-label="Télécharger l'application Android"
+          class="group w-full max-w-xs sm:max-w-[340px] flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-gradient-to-r from-amber-500 via-goldAccent to-yellow-500 hover:from-amber-400 hover:via-yellow-400 hover:to-amber-300 active:scale-[0.98] text-obsidian font-bold text-base sm:text-[17px] tracking-tight shadow-gold-glow transition-all duration-200 border border-yellow-200/50 cursor-pointer"
+        >
+          <!-- Icône Android / Téléchargement -->
+          <span class="flex items-center justify-center w-8 h-8 rounded-xl bg-black/15 text-obsidian transition-transform duration-200 group-hover:translate-y-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+            </svg>
+          </span>
+          <span>Télécharger l'application</span>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Notification Toast discrète (en haut ou bas selon l'écran) -->
+  <div
+    id="toast-notification"
+    role="status"
+    aria-live="polite"
+    class="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-sm pointer-events-none opacity-0 -translate-y-3 transition-all duration-300"
+  >
+    <div class="pointer-events-auto flex items-start gap-3 p-4 rounded-2xl bg-charcoal/95 backdrop-blur-md border border-goldAccent/35 shadow-2xl text-white">
+      <div class="mt-0.5 flex-shrink-0 w-7 h-7 rounded-xl bg-goldAccent/15 border border-goldAccent/30 flex items-center justify-center text-goldAccent">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <div class="flex-1 text-xs sm:text-sm leading-relaxed">
+        <p id="toast-title" class="font-semibold text-white">Téléchargement prêt</p>
+        <p id="toast-message" class="mt-0.5 text-zinc-300">
+          Si Android le demande, autorisez l'installation depuis votre navigateur.
+        </p>
+      </div>
+      <button
+        type="button"
+        onclick="hideToast()"
+        aria-label="Fermer la notification"
+        class="text-zinc-400 hover:text-white p-1 rounded-lg transition-colors"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Logique JavaScript -->
+  <script>
+    /**
+     * =========================================================================
+     * CONFIGURATION DU LIEN DE TÉLÉCHARGEMENT APK
+     * Remplacez l'URL ci-dessous par le lien direct vers votre fichier .apk
+     * Exemple : "https://github.com/zakoyabdoulhafizou959-jpg/cheik-yahaya-aboubacar/releases/download/v1.0.0/app-release.apk"
+     * =========================================================================
+     */
+    const APK_DOWNLOAD_URL = "https://github.com/zakoyabdoulhafizou959-jpg/cheik-yahaya-aboubacar/releases/latest";
+
+    const downloadBtn = document.getElementById("download-btn");
+    const toastEl = document.getElementById("toast-notification");
+    const toastTitle = document.getElementById("toast-title");
+    const toastMessage = document.getElementById("toast-message");
+    let toastTimeout = null;
+
+    // Applique l'URL configurée au bouton
+    if (downloadBtn && APK_DOWNLOAD_URL) {
+      downloadBtn.setAttribute("href", APK_DOWNLOAD_URL);
+    }
+
+    /**
+     * Gère le repli visuel si l'image GitHub ne parvient pas à charger
+     */
+    function handleImageFallback(imgElement) {
+      try {
+        imgElement.classList.add("hidden");
+        const fallback = document.getElementById("fallback-banner");
+        if (fallback) {
+          fallback.classList.remove("hidden");
+          fallback.classList.add("flex");
+        }
+      } catch (err) {
+        console.error("Erreur lors de l'affichage du fallback image :", err);
+      }
+    }
+
+    /**
+     * Affiche une notification toast discrète
+     */
+    function showToast(title, message) {
+      try {
+        toastTitle.textContent = title;
+        toastMessage.textContent = message;
+
+        toastEl.classList.remove("opacity-0", "-translate-y-3");
+        toastEl.classList.add("opacity-100", "translate-y-0");
+
+        if (toastTimeout) {
+          clearTimeout(toastTimeout);
+        }
+
+        toastTimeout = setTimeout(() => {
+          hideToast();
+        }, 6000);
+      } catch (err) {
+        console.error("Erreur d'affichage de la notification :", err);
+      }
+    }
+
+    /**
+     * Masque la notification toast
+     */
+    function hideToast() {
+      toastEl.classList.remove("opacity-100", "translate-y-0");
+      toastEl.classList.add("opacity-0", "-translate-y-3");
+    }
+
+    // Écouteur sur le clic du bouton de téléchargement
+    downloadBtn.addEventListener("click", function (event) {
+      try {
+        const currentUrl = (APK_DOWNLOAD_URL || "").trim();
+
+        // Cas où le lien n'est pas encore renseigné (ex: "#")
+        if (!currentUrl || currentUrl === "#") {
+          event.preventDefault();
+          showToast(
+            "Lien APK à configurer",
+            "Autorisez les sources inconnues sur Android une fois le fichier APK ajouté."
+          );
+          return;
+        }
+
+        // Cas où le lien pointe vers un fichier .apk direct
+        if (currentUrl.toLowerCase().endsWith(".apk")) {
+          showToast(
+            "Téléchargement lancé...",
+            "Ouvrez le fichier APK téléchargé et autorisez l'installation si Android le demande."
+          );
+        } else {
+          // Cas où le lien pointe vers la page des releases GitHub
+          showToast(
+            "Redirection vers le téléchargement",
+            "Sélectionnez le fichier .apk puis autorisez l'installation sur votre téléphone Android."
+          );
+        }
+      } catch (err) {
+        console.error("Erreur lors du clic sur le bouton de téléchargement :", err);
+      }
+    });
+  </script>
+</body>
+</html>
